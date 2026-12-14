@@ -39,19 +39,47 @@
             font-size: 1.5rem;
             font-weight: bold;
             color: var(--primary);
-            text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo span {
+            font-size: 0.8rem;
+            font-weight: normal;
+            color: var(--primary-dark);
+            letter-spacing: 2px;
         }
 
         nav a {
             color: var(--text);
             text-decoration: none;
             margin-left: 20px;
-            font-size: 0.9rem;
+            font-size: 0.95rem;
             transition: color 0.3s;
+            cursor: pointer;
         }
 
         nav a:hover, nav a.active {
             color: var(--primary);
+        }
+
+        .hero {
+            padding: 3rem 5%;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(212,175,55,0.1) 0%, rgba(13,14,18,1) 100%);
+            border-bottom: 1px solid #2a2d37;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 1.5rem auto;
         }
 
         .container {
@@ -60,19 +88,31 @@
             margin: auto;
         }
 
-        .disclaimer-box {
-            background: rgba(239, 68, 68, 0.1);
-            border-right: 4px solid var(--danger);
-            padding: 1rem;
-            margin-bottom: 2rem;
-            font-size: 0.9rem;
-            color: #fca5a5;
+        .mission-vision {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 3rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid #2a2d37;
+        }
+
+        .card h3 {
+            color: var(--primary);
+            margin-top: 0;
         }
 
         .actions-bar {
             margin-bottom: 2rem;
             display: flex;
             gap: 15px;
+            justify-content: space-between;
+            align-items: center;
         }
 
         .btn {
@@ -111,7 +151,7 @@
             border-radius: 8px;
         }
 
-        .filters select, .filters input {
+        .filters input, .filters select {
             background: #252830;
             color: #fff;
             border: 1px solid #336;
@@ -130,10 +170,10 @@
             background: var(--bg-card);
             border-radius: 8px;
             padding: 1.5rem;
+            border: 1px solid #2a2d37;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            border: 1px solid #2a2d37;
         }
 
         .coin-img-placeholder {
@@ -148,7 +188,7 @@
         }
 
         .coin-price {
-            font-size: 1.2rem;
+            font-size: 1.3rem;
             font-weight: bold;
             color: var(--primary);
             margin: 0.5rem 0;
@@ -201,104 +241,105 @@
             color: #93c5fd;
         }
 
-        @keyframes pulse {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.05); }
-            100% { transform: scale(1); }
-        }
-
-        .badge-live {
-            background: var(--danger);
-            color: #fff;
-            padding: 2px 6px;
-            border-radius: 3px;
-            font-size: 0.7rem;
-            display: inline-block;
-            animation: pulse 1.5s infinite;
+        .user-status {
+            font-size: 0.85rem;
+            color: var(--text-muted);
         }
     </style>
 </head>
 <body>
 
     <header>
-        <div class="logo">MILL <span style="font-size:0.8rem; font-weight:normal; color:#aaa;">THE WORLD OF RARE COINS</span></div>
+        <div class="logo">MILL <span>THE WORLD OF RARE COINS</span></div>
         <nav>
-            <a href="#" class="active" onclick="showPage('market')">السوق (Market)</a>
-            <a href="#" onclick="showPage('admin')">لوحة التحكم والأرباح (Admin)</a>
+            <a onclick="showSection('market')" class="active">السوق (Market)</a>
+            <a onclick="showSection('about')">عن المنصة (About)</a>
+            <span id="userBadge" class="user-status" style="margin-left: 20px;"></span>
+            <a onclick="openModal('registerModal')" id="regBtn">تسجيل بائع (Register)</a>
+            <a onclick="openModal('adminModal')">لوحة الإدارة</a>
         </nav>
     </header>
 
-    <div class="container" id="marketView">
-        
-        <div class="disclaimer-box">
-            <strong>إخلاء مسؤولية قانوني (Legal Disclaimer):</strong> تعمل منصة MILL كوسيط C2C لربط البائعين والمشترين. لا تقوم المنصة بفحص أو توثيق أو تقييم حالة أو ملكية العملات المعروضة، وتخضع جميع المعاملات لقوانين الشحن والأثار المحلية والدولية.
-        </div>
+    <div class="hero">
+        <h1>Every Coin Has a Story</h1>
+        <p>سوق عالمي C2C يربط جامعي العملات ومحبي التاريخ في فلسطين والعالم.</p>
+    </div>
 
+    <div class="container" id="aboutSection" style="display:none;">
+        <div class="mission-vision">
+            <div class="card">
+                <h3>رؤيتنا (Vision)</h3>
+                <p>أن نصبح المنصة العالمية الأكثر موثوقية لتجارة العملات النادرة والتاريخية، رابطين الهواة عبر الأجيال.</p>
+            </div>
+            <div class="card">
+                <h3>رسالتنا (Mission)</h3>
+                <p>توفير سوق رقمي آمن وسهل للاكتشاف، والبيع، والشراء، مع مشاركة القصص التاريخية الكامنة وراء كل عملة.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="marketSection">
         <div class="actions-bar">
-            <button class="btn" onclick="openModal('sellModal')">+ اعرض عملتك للبيع (Sell a Coin)</button>
-            <button class="btn btn-secondary" onclick="openModal('cartModal')">🛒 السلة (<span id="cartCount">0</span>)</button>
+            <h2>سوق العملات المتاح</h2>
+            <div>
+                <button class="btn" onclick="checkSellerAndSell()">+ اعرض عملتك للبيع</button>
+                <button class="btn btn-secondary" onclick="openModal('cartModal')">🛒 السلة (<span id="cartCount">0</span>)</button>
+            </div>
         </div>
 
         <div class="filters">
-            <input type="text" id="searchInput" placeholder="ابحث باسم العملة، الحقبة، أو البلد..." oninput="filterCoins()">
+            <input type="text" id="searchInput" placeholder="ابحث باسم العملة أو الحقبة..." oninput="filterCoins()">
             <select id="countryFilter" onchange="filterCoins()">
-                <option value="">جميع الدول / الإصدارات</option>
-                <option value="فلسطين">فلسطين التاريخية</option>
-                <option value="الرومان">الإمبراطورية الرومانية</option>
-                <option value="اليونان">اليونان القديمة</option>
-                <option value="العالمي">عملات دولية حديثة</option>
+                <option value="">جميع الدول</option>
+                <option value="فلسطين">فلسطين</option>
+                <option value="الرومان">الرومان</option>
+                <option value="اليونان">اليونان</option>
+                <option value="العالمي">عملات دولية</option>
             </select>
             <select id="metalFilter" onchange="filterCoins()">
                 <option value="">جميع المعادن</option>
                 <option value="ذهب">ذهب</option>
                 <option value="فضة">فضة</option>
                 <option value="برونز">برونز</option>
-                <option value="نيكل">نيكل / خليط</option>
             </select>
         </div>
 
-        <div class="coin-grid" id="coinGrid">
-        </div>
-
+        <div class="coin-grid" id="coinGrid"></div>
     </div>
 
-    <div class="container" id="adminView" style="display:none;">
-        <h2>لوحة إدارة المنصة والأرباح (Admin Command Center)</h2>
-        <p>تتبع الأرباح التلقائية بنظام العمولة 5%:</p>
-        <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:20px; margin-top:20px;">
-            <div style="background:var(--bg-card); padding:1rem; border-radius:8px; border-top:3px solid var(--primary);">
-                <h3>إجمالي المبيعات (GMV)</h3>
-                <p id="totalGMV" style="font-size:1.8rem; font-weight:bold; color:var(--primary);">$0.00</p>
+    <!-- نافذة تسجيل البائع (جديد) -->
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <h3>تسجيل عضوية بائع (بدون رسوم)</h3>
+            <p style="font-size:0.85rem; color:#888;">سجّل بياناتك لتتمكن من عرض عملاتك فوراً في السوق.</p>
+            <div class="form-group">
+                <label>الاسم الكامل:</label>
+                <input type="text" id="sellerName" placeholder="أدخل اسمك أو اسم المعرض">
             </div>
-            <div style="background:var(--bg-card); padding:1rem; border-radius:8px; border-top:3px solid var(--success);">
-                <h3>صافي أرباح المنصة (العمولة 5%)</h3>
-                <p id="totalCommission" style="font-size:1.8rem; font-weight:bold; color:var(--success);">$0.00</p>
+            <div class="form-group">
+                <label>البريد الإلكتروني:</label>
+                <input type="email" id="sellerEmail" placeholder="example@mail.com">
             </div>
-            <div style="background:var(--bg-card); padding:1rem; border-radius:8px; border-top:3px solid var(--accent);">
-                <h3>الطلبات المكتملة</h3>
-                <p id="totalOrders" style="font-size:1.8rem; font-weight:bold; color:#fff;">0</p>
-            </div>
-        </div>
-        <div style="margin-top:20px;">
-            <button class="btn btn-secondary" onclick="exportData()">تصدير تقرير المبيعات (CSV)</button>
-            <button class="btn" style="background:#ef4444;" onclick="clearData()">تصفير البيانات التجريبية</button>
+            <button class="btn" onclick="registerSeller()">تأكيد التسجيل</button>
+            <button class="btn btn-secondary" onclick="closeModal('registerModal')">إلغاء</button>
         </div>
     </div>
 
+    <!-- نافذة إضافة عملة -->
     <div class="modal" id="sellModal">
         <div class="modal-content">
-            <h3>اعرض عملتك للبيع (C2C Seller Studio)</h3>
+            <h3>اعرض عملتك للبيع (C2C)</h3>
             <div class="form-group">
-                <label>اسم العملة أو الوصف التاريخي:</label>
-                <input type="text" id="coinTitle" placeholder="مثال: ليرة فلسطينية نادرة 1927 أو دينار أموي">
+                <label>اسم العملة أو حكايتها:</label>
+                <input type="text" id="coinTitle" placeholder="مثال: ليرة فلسطينية 1927">
             </div>
             <div class="form-group">
-                <label>الدولة أو السلطة المصدرة:</label>
+                <label>الدولة / الحقبة:</label>
                 <select id="coinCountry">
                     <option value="فلسطين">فلسطين</option>
                     <option value="الرومان">الرومان</option>
                     <option value="اليونان">اليونان</option>
-                    <option value="العالمي">دولي / آخر</option>
+                    <option value="العالمي">دولي</option>
                 </select>
             </div>
             <div class="form-group">
@@ -307,7 +348,6 @@
                     <option value="فضة">فضة</option>
                     <option value="ذهب">ذهب</option>
                     <option value="برونز">برونز</option>
-                    <option value="نيكل">نيكل / خليط</option>
                 </select>
             </div>
             <div class="form-group">
@@ -318,51 +358,90 @@
                 </div>
             </div>
             <div class="form-group">
-                <label>رابط الدفع المباشر (PayPal.me أو واتساب للتواصل):</label>
-                <input type="text" id="coinPayment" placeholder="https://paypal.me/yourid أو رقم تواصل واتساب">
+                <label>رابط الدفع المباشر (PayPal/WhatsApp):</label>
+                <input type="text" id="coinPayment" placeholder="رابط الدفع أو الواتساب">
             </div>
             <button class="btn" onclick="listCoin()">نشر العملة في السوق</button>
             <button class="btn btn-secondary" onclick="closeModal('sellModal')">إلغاء</button>
         </div>
     </div>
 
+    <!-- نافذة السلة -->
     <div class="modal" id="cartModal">
         <div class="modal-content">
-            <h3>سلة المشتريات والطلب (Cart & Logistics)</h3>
+            <h3>سلة المشتريات</h3>
             <div id="cartItems">السلة فارغة</div>
-            <div class="form-group" style="margin-top:15px;">
-                <label>بلد الشحن الموجه إليه:</label>
-                <select id="shippingCountry">
-                    <option value="فلسطين">فلسطين (محلي/بريد مسجل)</option>
-                    <option value="الأردن">الأردن</option>
-                    <option value="دولية">شحن دولي (DHL / بريد مسجل)</option>
-                </select>
-            </div>
-            <button class="btn" onclick="checkout()">تأكيد وإتمام الطلب (Place Order)</button>
+            <button class="btn" onclick="checkout()">تأكيد وإتمام الطلب</button>
             <button class="btn btn-secondary" onclick="closeModal('cartModal')">إغلاق</button>
         </div>
     </div>
 
+    <!-- نافذة الإدارة -->
+    <div class="modal" id="adminModal">
+        <div class="modal-content">
+            <h3>لوحة الإدارة والأرباح</h3>
+            <p>إجمالي المبيعات (GMV): <strong id="totalGMV">$0.00</strong></p>
+            <p>صافي أرباح المنصة (العمولة 5%): <strong id="totalCommission">$0.00</strong></p>
+            <h4>البائعون المسجلون:</h4>
+            <div id="sellerList" style="font-size:0.85rem; color:#aaa; margin-bottom:15px;">لا يوجد بائعون بعد.</div>
+            <button class="btn btn-secondary" onclick="clearData()">تصفير البيانات</button>
+            <button class="btn btn-secondary" onclick="closeModal('adminModal')">إغلاق</button>
+        </div>
+    </div>
+
     <script>
+        let currentUser = JSON.parse(localStorage.getItem('mill_user')) || null;
+        let registeredSellers = JSON.parse(localStorage.getItem('mill_sellers')) || [];
+        
         let coins = JSON.parse(localStorage.getItem('mill_coins')) || [
-            { id: 1, title: 'ليرة فلسطينية نادرة من الفضة (1927)', country: 'فلسطين', metal: 'فضة', price: 120, seller: 'أحمد (بائع موثق)', payment: 'https://paypal.me/ahmed' },
-            { id: 2, title: 'دينار بيزنطي ذهبي خالص', country: 'الرومان', metal: 'ذهب', price: 450, seller: 'سارة Numismatics', payment: 'https://paypal.me/sara' },
-            { id: 3, title: 'عملة برونزية يونانية قديمة', country: 'اليونان', metal: 'برونز', price: 80, seller: 'متحف الهواة', payment: 'https://paypal.me/hobby' }
+            { id: 1, title: 'ليرة فلسطينية نادرة من الفضة (1927)', country: 'فلسطين', metal: 'فضة', price: 120, seller: 'أحمد', payment: '#' },
+            { id: 2, title: 'دينار بيزنطي ذهبي خالص', country: 'الرومان', metal: 'ذهب', price: 450, seller: 'سارة', payment: '#' }
         ];
 
         let cart = [];
         let totalGMV = parseFloat(localStorage.getItem('mill_gmv')) || 0;
         let totalCommission = parseFloat(localStorage.getItem('mill_commission')) || 0;
-        let totalOrders = parseInt(localStorage.getItem('mill_orders')) || 0;
 
-        function showPage(page) {
-            document.getElementById('marketView').style.display = page === 'market' ? 'block' : 'none';
-            document.getElementById('adminView').style.display = page === 'admin' ? 'block' : 'none';
-            if (page === 'admin') updateAdminStats();
+        function showSection(sec) {
+            document.getElementById('marketSection').style.display = sec === 'market' ? 'block' : 'none';
+            document.getElementById('aboutSection').style.display = sec === 'about' ? 'block' : 'none';
         }
 
         function openModal(id) { document.getElementById(id).style.display = 'flex'; }
         function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+
+        function checkSellerAndSell() {
+            if (!currentUser) {
+                alert('يرجى التسجيل كبائع أولاً لعرض عملاتك.');
+                openModal('registerModal');
+            } else {
+                openModal('sellModal');
+            }
+        }
+
+        function registerSeller() {
+            const name = document.getElementById('sellerName').value;
+            const email = document.getElementById('sellerEmail').value;
+
+            if (!name || !email) return alert('يرجى ملء جميع الحقول!');
+
+            currentUser = { name, email };
+            localStorage.setItem('mill_user', JSON.stringify(currentUser));
+            
+            registeredSellers.push(currentUser);
+            localStorage.setItem('mill_sellers', JSON.stringify(registeredSellers));
+
+            closeModal('registerModal');
+            updateUserBadge();
+            alert('تم التسجيل بنجاح! يمكنك الآن عرض عملاتك.');
+        }
+
+        function updateUserBadge() {
+            if (currentUser) {
+                document.getElementById('userBadge').innerText = `أهلاً، ${currentUser.name}`;
+                document.getElementById('regBtn').innerText = 'تعديل البيانات';
+            }
+        }
 
         function calculateCommission() {
             const price = parseFloat(document.getElementById('coinPrice').value) || 0;
@@ -398,7 +477,7 @@
             const metal = document.getElementById('metalFilter').value;
 
             const filtered = coins.filter(c => {
-                return (c.title.toLowerCase().includes(query) || c.seller.toLowerCase().includes(query)) &&
+                return (c.title.toLowerCase().includes(query)) &&
                        (country === '' || c.country === country) &&
                        (metal === '' || c.metal === metal);
             });
@@ -416,7 +495,6 @@
                         <div class="coin-price">$${coin.price}</div>
                         <div style="font-size:0.85rem; color:#aaa;">البائع: ${coin.seller}</div>
                     </div>
-                    <button class="btn" style="margin-top:1rem; width:100%;" onclick="addToCart(${coin.id})">أضف إلى السلة</button>
                 `;
                 grid.appendChild(card);
             });
@@ -429,14 +507,12 @@
             const price = parseFloat(document.getElementById('coinPrice').value);
             const payment = document.getElementById('coinPayment').value;
 
-            if (!title || !price) return alert('يرجى إدخال اسم العملة والسعر!');
+            if (!title || !price) return alert('يرجى إدخال البيانات!');
 
-            coins.push({ id: Date.now(), title, country, metal, price, seller: 'أنت (بائع أفراد C2C)', payment });
+            coins.push({ id: Date.now(), title, country, metal, price, seller: currentUser.name, payment });
             closeModal('sellModal');
-            document.getElementById('coinTitle').value = '';
-            document.getElementById('coinPrice').value = '50';
             renderCoins();
-            alert('تم عرض عملتك بنجاح في السوق المفتوح!');
+            alert('تم عرض العملة في السوق بنجاح!');
         }
 
         function addToCart(id) {
@@ -450,72 +526,52 @@
         function renderCart() {
             const container = document.getElementById('cartItems');
             if (cart.length === 0) return container.innerHTML = 'السلة فارغة';
-            
-            container.innerHTML = '<ul>' + cart.map(item => `
-                <li style="margin-bottom:10px;"><b>${item.title}</b> — <span style="color:var(--primary);">$${item.price}</span></li>
-            `).join('') + '</ul>';
+            container.innerHTML = '<ul>' + cart.map(item => `<li>${item.title} - $${item.price}</li>`).join('') + '</ul>';
         }
 
         function checkout() {
             if (cart.length === 0) return alert('السلة فارغة!');
-
             let orderTotal = 0;
             cart.forEach(item => {
                 orderTotal += item.price;
                 totalCommission += item.price * 0.05;
             });
-
             totalGMV += orderTotal;
-            totalOrders += 1;
-
             localStorage.setItem('mill_gmv', totalGMV);
             localStorage.setItem('mill_commission', totalCommission);
-            localStorage.setItem('mill_orders', totalOrders);
-
-            updateAdminStats();
-
-            alert(`تهانينا! تم إتمام الطلب بنظام العمولة 5%.
-إجمالي الطلب: $${orderTotal}
-تم تسجيل الأرباح في لوحة التحكم.
-
-تنبيه للنموذج الأكاديمي: يرجى التواصل مع البائعين عبر الروابط المرفقة لتحصيل الدفع وفق شروطهم المحلية.`);
-            
+            updateAdmin();
+            alert('تم إتمام الطلب بنجاح. تواصل مع البائع لتحصيل الدفع.');
             cart = [];
             document.getElementById('cartCount').innerText = 0;
             closeModal('cartModal');
             renderCart();
         }
 
-        function updateAdminStats() {
+        function updateAdmin() {
             document.getElementById('totalGMV').innerText = '$' + totalGMV.toFixed(2);
             document.getElementById('totalCommission').innerText = '$' + totalCommission.toFixed(2);
-            document.getElementById('totalOrders').innerText = totalOrders;
-        }
-
-        function exportData() {
-            let csv = 'رقم الطلب,إجمالي GMV,عمولة المنصة 5%
-';
-            csv += `1,${totalGMV.toFixed(2)},${totalCommission.toFixed(2)}`;
-            const blob = new Blob([csv], { type: 'text/csv' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = 'MILL_Revenue_Report.csv';
-            a.click();
+            
+            const sellerListDiv = document.getElementById('sellerList');
+            if(registeredSellers.length > 0) {
+                sellerListDiv.innerHTML = registeredSellers.map(s => `<div>• ${s.name} (${s.email})</div>`).join('');
+            }
         }
 
         function clearData() {
-            if (!confirm('هل أنت متأكد من تصفير الأرباح التجريبية؟')) return;
+            localStorage.clear();
             totalGMV = 0;
             totalCommission = 0;
-            totalOrders = 0;
-            localStorage.removeItem('mill_gmv');
-            localStorage.removeItem('mill_commission');
-            localStorage.removeItem('mill_orders');
-            updateAdminStats();
+            currentUser = null;
+            document.getElementById('userBadge').innerText = '';
+            document.getElementById('regBtn').innerText = 'تسجيل بائع';
+            updateAdmin();
             alert('تم التصفير بنجاح.');
         }
 
+        document.getElementById('totalGMV').innerText = '$' + totalGMV.toFixed(2);
+        document.getElementById('totalCommission').innerText = '$' + totalCommission.toFixed(2);
+        updateUserBadge();
+        updateAdmin();
         renderCoins();
     </script>
 </body>
