@@ -1,578 +1,193 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MILL | The World of Rare Coins</title>
-    <style>
-        :root {
-            --primary: #d4af37;
-            --primary-dark: #aa8c2c;
-            --bg: #0d0e12;
-            --bg-card: #1a1c23;
-            --text: #e2e8f0;
-            --text-muted: #94a3b8;
-            --accent: #2563eb;
-            --danger: #ef4444;
-            --success: #10b981;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--bg);
-            color: var(--text);
-            margin: 0;
-            padding: 0;
-            text-align: right;
-        }
-
-        header {
-            background-color: #111;
-            border-bottom: 2px solid var(--primary);
-            padding: 1rem 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-size: 1.5rem;
-            font-weight: bold;
-            color: var(--primary);
-            display: flex;
-            flex-direction: column;
-        }
-
-        .logo span {
-            font-size: 0.8rem;
-            font-weight: normal;
-            color: var(--primary-dark);
-            letter-spacing: 2px;
-        }
-
-        nav a {
-            color: var(--text);
-            text-decoration: none;
-            margin-left: 20px;
-            font-size: 0.95rem;
-            transition: color 0.3s;
-            cursor: pointer;
-        }
-
-        nav a:hover, nav a.active {
-            color: var(--primary);
-        }
-
-        .hero {
-            padding: 3rem 5%;
-            text-align: center;
-            background: linear-gradient(135deg, rgba(212,175,55,0.1) 0%, rgba(13,14,18,1) 100%);
-            border-bottom: 1px solid #2a2d37;
-        }
-
-        .hero h1 {
-            font-size: 2.5rem;
-            color: var(--primary);
-            margin-bottom: 0.5rem;
-        }
-
-        .hero p {
-            color: var(--text-muted);
-            max-width: 600px;
-            margin: 0 auto 1.5rem auto;
-        }
-
-        .container {
-            padding: 2rem 5%;
-            max-width: 1200px;
-            margin: auto;
-        }
-
-        .mission-vision {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-            margin-bottom: 3rem;
-        }
-
-        .card {
-            background: var(--bg-card);
-            padding: 1.5rem;
-            border-radius: 8px;
-            border: 1px solid #2a2d37;
-        }
-
-        .card h3 {
-            color: var(--primary);
-            margin-top: 0;
-        }
-
-        .actions-bar {
-            margin-bottom: 2rem;
-            display: flex;
-            gap: 15px;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .btn {
-            background-color: var(--primary);
-            color: #000;
-            border: none;
-            padding: 0.8rem 1.5rem;
-            font-weight: bold;
-            border-radius: 4px;
-            cursor: pointer;
-            text-decoration: none;
-            display: inline-block;
-            transition: background 0.3s;
-        }
-
-        .btn:hover {
-            background-color: var(--primary-dark);
-        }
-
-        .btn-secondary {
-            background-color: var(--bg-card);
-            border: 1px solid var(--primary);
-            color: var(--text);
-        }
-
-        .btn-secondary:hover {
-            background: rgba(212, 175, 55, 0.1);
-        }
-
-        .filters {
-            display: flex;
-            gap: 15px;
-            margin-bottom: 2rem;
-            background: var(--bg-card);
-            padding: 1rem;
-            border-radius: 8px;
-        }
-
-        .filters input, .filters select {
-            background: #252830;
-            color: #fff;
-            border: 1px solid #336;
-            padding: 0.5rem;
-            border-radius: 4px;
-            flex: 1;
-        }
-
-        .coin-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 20px;
-        }
-
-        .coin-card {
-            background: var(--bg-card);
-            border-radius: 8px;
-            padding: 1.5rem;
-            border: 1px solid #2a2d37;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .coin-img-placeholder {
-            background: #232733;
-            height: 180px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 4px;
-            font-size: 3rem;
-            margin-bottom: 1rem;
-        }
-
-        .coin-price {
-            font-size: 1.3rem;
-            font-weight: bold;
-            color: var(--primary);
-            margin: 0.5rem 0;
-        }
-
-        .modal {
-            display: none;
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.8);
-            justify-content: center;
-            align-items: center;
-            z-index: 1000;
-        }
-
-        .modal-content {
-            background: var(--bg-card);
-            padding: 2rem;
-            border-radius: 8px;
-            width: 90%;
-            max-width: 500px;
-            border: 1px solid var(--primary);
-        }
-
-        .form-group {
-            margin-bottom: 1rem;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 0.5rem;
-            font-size: 0.9rem;
-        }
-
-        .form-group input, .form-group select, .form-group textarea {
-            width: 95%;
-            padding: 0.6rem;
-            border-radius: 4px;
-            border: 1px solid #333;
-            background: #111;
-            color: #fff;
-        }
-
-        .calc-box {
-            background: rgba(37, 99, 235, 0.1);
-            padding: 10px;
-            border-radius: 4px;
-            margin-top: 10px;
-            font-size: 0.9rem;
-            color: #93c5fd;
-        }
-
-        .user-status {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="MILL — The World of Rare Coins. A global C2C marketplace for collectible coins.">
+<title>MILL — The World of Rare Coins</title>
+<style>
+:root{--ink:#171714;--gold:#c39a52;--gold2:#e1c58d;--paper:#f7f4ed;--muted:#77746d;--line:#e5dfd2;--white:#fff;--green:#416b52}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,'Times New Roman',serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.topbar{background:#111;color:#eee;text-align:center;padding:9px 14px;font:11px Arial,sans-serif;letter-spacing:1.7px}.nav{position:sticky;top:0;z-index:20;background:rgba(247,244,237,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}.navin{max-width:1200px;margin:auto;padding:15px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-size:27px;font-weight:bold;letter-spacing:5px;text-decoration:none;color:var(--ink)}.brand small{display:block;font:9px Arial,sans-serif;letter-spacing:2.4px;color:var(--gold);margin-top:2px}.links{display:flex;gap:22px;align-items:center;flex-wrap:wrap}.links a{font:12px Arial,sans-serif;text-decoration:none;color:var(--ink);letter-spacing:.5px}.links a:hover{color:#9b722f}.btn{border:0;background:var(--ink);color:white;padding:13px 19px;font:11px Arial,sans-serif;letter-spacing:1.2px;text-transform:uppercase}.btn.gold{background:var(--gold);color:#171714}.btn.outline{background:transparent;border:1px solid var(--gold);color:var(--ink)}.hero{min-height:540px;background:linear-gradient(90deg,rgba(14,13,11,.91),rgba(14,13,11,.55)),url('https://images.unsplash.com/photo-1610375461246-83df859d849d?auto=format&fit=crop&w=1800&q=85') center/cover;display:flex;align-items:center;color:white}.hero-inner{max-width:1200px;width:100%;margin:auto;padding:80px 24px}.eyebrow{font:10px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:var(--gold2)}h1{font-size:clamp(42px,7vw,76px);line-height:1.02;max-width:680px;margin:17px 0}.hero p{font:15px/1.8 Arial,sans-serif;color:#e7e2d8;max-width:520px}.hero-actions{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}.section{max-width:1200px;margin:auto;padding:76px 24px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px}.section h2{font-size:34px;margin:8px 0}.section-head p,.intro{font:13px/1.7 Arial,sans-serif;color:var(--muted);max-width:560px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.coin{background:white;border:1px solid var(--line);overflow:hidden}.coin img{width:100%;height:230px;object-fit:cover;background:#ddd}.coin-body{padding:18px}.tag{font:9px Arial,sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:#9b722f}.coin h3{font-size:19px;margin:8px 0}.coin p{font:12px/1.6 Arial,sans-serif;color:var(--muted);min-height:38px}.price-row{display:flex;justify-content:space-between;align-items:center;margin-top:15px}.price{font:17px Arial,sans-serif;font-weight:bold}.smallbtn{border:1px solid var(--gold);background:transparent;padding:9px 12px;font:10px Arial,sans-serif;letter-spacing:.7px}.feature{background:#191916;color:white}.feature .section{padding-top:62px;padding-bottom:62px}.feature p{color:#c9c5bc}.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}.feature-item{border-top:1px solid #62543a;padding-top:18px}.feature-item b{font-size:18px}.feature-item p{font:12px/1.7 Arial,sans-serif}.auction-panel{background:#fff;border:1px solid var(--line);display:grid;grid-template-columns:1.1fr 1fr;gap:0}.auction-panel img{width:100%;height:100%;min-height:310px;object-fit:cover}.auction-info{padding:32px}.auction-info h3{font-size:27px;margin:10px 0}.countdown{display:flex;gap:9px;margin:18px 0}.countdown span{background:var(--ink);color:white;padding:11px 13px;text-align:center;min-width:57px;font:18px Arial,sans-serif}.countdown small{display:block;font:9px Arial,sans-serif;color:var(--gold2);margin-top:4px}.newsletter{background:#eae2d2;border-top:1px solid #ded2bc;border-bottom:1px solid #ded2bc}.newsletter-inner{max-width:900px;margin:auto;padding:65px 24px;text-align:center}.newsletter h2{font-size:35px;margin:10px}.newsletter p{font:13px/1.7 Arial,sans-serif;color:#615d54}.formrow{display:flex;gap:8px;max-width:580px;margin:22px auto 8px}.field{width:100%;padding:14px 13px;border:1px solid #d4c8b4;background:white;font:13px Arial,sans-serif}.check{font:11px/1.6 Arial,sans-serif;color:#5f5a50}.status{font:12px Arial,sans-serif;min-height:18px;margin-top:8px}.footer{background:#121210;color:#eee;padding:45px 24px}.footer-inner{max-width:1200px;margin:auto;display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}.footer p{font:11px/1.7 Arial,sans-serif;color:#aaa;max-width:420px}.footer a{color:#d5b77c;text-decoration:none;font:11px Arial,sans-serif}.footer-links{display:flex;gap:16px;flex-wrap:wrap}.admin{background:#fff;border:1px solid var(--line);padding:24px;margin-top:25px}.admin h3{margin-top:0}.admin-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.admin label{font:10px Arial,sans-serif;color:var(--muted);display:block;margin-bottom:5px}.admin input,.admin textarea{width:100%;padding:11px;border:1px solid var(--line);background:#fff;font:13px Arial,sans-serif}.admin textarea{min-height:75px}.admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.notice{background:#fff8e9;border-left:3px solid var(--gold);padding:13px;font:11px/1.6 Arial,sans-serif;color:#62573f;margin:15px 0}.hidden{display:none!important}.pill{display:inline-block;background:#eee7d9;color:#715528;padding:5px 8px;font:9px Arial,sans-serif;letter-spacing:1px}.modal{position:fixed;inset:0;background:#0009;display:flex;align-items:center;justify-content:center;padding:20px;z-index:50}.modalbox{background:var(--paper);padding:28px;max-width:480px;width:100%;position:relative}.modalbox h3{font-size:25px;margin-top:0}.close{position:absolute;right:12px;top:10px;border:0;background:none;font-size:24px}.legal{font:11px/1.7 Arial,sans-serif;color:var(--muted);max-width:900px;margin:25px auto 0;padding:0 24px 40px}.empty{padding:25px;background:white;border:1px dashed var(--line);font:12px Arial,sans-serif;color:var(--muted)}
+@media(max-width:800px){.links{gap:11px}.links a{font-size:10px}.grid{grid-template-columns:repeat(2,1fr)}.feature-grid{grid-template-columns:1fr}.auction-panel{grid-template-columns:1fr}.auction-panel img{min-height:230px;height:230px}.section-head{display:block}}
+@media(max-width:560px){.navin{align-items:flex-start;flex-direction:column}.links{width:100%;justify-content:space-between}.grid{grid-template-columns:1fr}.coin img{height:250px}.formrow{flex-direction:column}.admin-grid{grid-template-columns:1fr}.hero{min-height:500px}.section{padding:55px 18px}}
+</style>
 </head>
 <body>
+<div class="topbar" data-en="A GLOBAL C2C MARKETPLACE · LAUNCHED FROM PALESTINE" data-ar="منصة عالمية للبيع بين الأفراد · انطلقت من فلسطين">A GLOBAL C2C MARKETPLACE · LAUNCHED FROM PALESTINE</div>
+<nav class="nav"><div class="navin">
+<a class="brand" href="#home">MILL<small>THE WORLD OF RARE COINS</small></a>
+<div class="links">
+<a href="#coins" data-en="COINS" data-ar="العملات">COINS</a><a href="#auctions" data-en="AUCTIONS" data-ar="المزادات">AUCTIONS</a><a href="#about" data-en="ABOUT" data-ar="من نحن">ABOUT</a><a href="#newsletter" data-en="NEWSLETTER" data-ar="النشرة البريدية">NEWSLETTER</a><a href="#contact" data-en="CONTACT" data-ar="تواصل معنا">CONTACT</a><a href="#seller" data-en="SELL" data-ar="بع معنا">SELL</a><a href="#policies" data-en="POLICIES" data-ar="السياسات">POLICIES</a>
+<button class="btn outline" onclick="openAccount()" data-en="MY ACCOUNT" data-ar="حسابي">MY ACCOUNT</button>
+<button class="btn gold" id="langToggle" onclick="toggleLanguage()" aria-label="Switch language">العربية</button>
+</div></div></nav>
+<header class="hero" id="home"><div class="hero-inner">
+<div class="eyebrow" data-en="Collect history. Discover stories." data-ar="اجمع التاريخ واكتشف الحكايات.">Collect history. Discover stories.</div>
+<h1 data-en="Every Coin<br>Has a Story." data-ar="كل عملة<br>لها حكاية.">Every Coin<br>Has a Story.</h1>
+<p data-en="Discover rare and collectible coins from individual collectors around the world. Explore historic pieces, connect with sellers, and grow a collection with meaning." data-ar="اكتشف العملات النادرة والمقتنيات من هواة الجمع حول العالم. تصفح القطع التاريخية، وتواصل مع البائعين، وطوّر مجموعتك بقطع تحمل قيمة ومعنى.">Discover rare and collectible coins from individual collectors around the world. Explore historic pieces, connect with sellers, and grow a collection with meaning.</p>
+<div class="hero-actions"><a class="btn gold" href="#coins" style="text-decoration:none" data-en="Explore the marketplace" data-ar="تصفح السوق">Explore the marketplace</a><a class="btn outline" href="#auctions" style="color:white;text-decoration:none" data-en="Upcoming auctions" data-ar="المزادات القادمة">Upcoming auctions</a></div>
+</div></header>
 
-    <header>
-        <div class="logo">MILL <span>THE WORLD OF RARE COINS</span></div>
-        <nav>
-            <a onclick="showSection('market')" class="active">السوق (Market)</a>
-            <a onclick="showSection('about')">عن المنصة (About)</a>
-            <span id="userBadge" class="user-status" style="margin-left: 20px;"></span>
-            <a onclick="openModal('registerModal')" id="regBtn">تسجيل بائع (Register)</a>
-            <a onclick="openModal('adminModal')">لوحة الإدارة</a>
-        </nav>
-    </header>
+<section class="section" id="coins">
+<div class="section-head"><div><div class="eyebrow" data-en="The marketplace" data-ar="السوق الإلكتروني">The marketplace</div><h2 data-en="Featured Coins" data-ar="عملات مميزة">Featured Coins</h2><p>Listings are offered by individual sellers. Sample listings below demonstrate the MILL marketplace experience.</p></div><span class="pill">C2C · SELLER LISTINGS</span></div>
+<div class="grid" id="coinGrid">
+<article class="coin"><img src="https://images.unsplash.com/photo-1605792657660-596af9009e82?auto=format&fit=crop&w=900&q=80" alt="Ancient collectible coin"><div class="coin-body"><div class="tag">Ancient · Demo listing</div><h3>Ancient Roman Coin</h3><p>Example listing. Seller-provided description and condition should be verified before purchase.</p><div class="price-row"><span class="price">US$ 85.00</span><button class="smallbtn" onclick="showListing('Ancient Roman Coin','85.00')">VIEW DETAILS</button></div></div></article>
+<article class="coin"><img src="https://images.unsplash.com/photo-1624365169364-0640dd10e180?auto=format&fit=crop&w=900&q=80" alt="Vintage coin collection"><div class="coin-body"><div class="tag">World coins · Demo listing</div><h3>Vintage World Coin</h3><p>Example listing. Country, date, material, and provenance are to be supplied by the seller.</p><div class="price-row"><span class="price">US$ 42.00</span><button class="smallbtn" onclick="showListing('Vintage World Coin','42.00')">VIEW DETAILS</button></div></div></article>
+<article class="coin"><img src="https://images.unsplash.com/photo-1610375461246-83df859d849d?auto=format&fit=crop&w=900&q=80" alt="Gold collectible coin"><div class="coin-body"><div class="tag">Commemorative · Demo listing</div><h3>Commemorative Coin</h3><p>Example listing. Images and details are illustrative and not an authentication or valuation.</p><div class="price-row"><span class="price">US$ 60.00</span><button class="smallbtn" onclick="showListing('Commemorative Coin','60.00')">VIEW DETAILS</button></div></div></article>
+</div>
+<div class="notice">Demo catalogue: these sample products are illustrative website content, not verified live offers. Before launch, replace them with real seller-submitted listings, confirm lawful ownership/provenance, and verify shipping eligibility.</div>
+</section>
 
-    <div class="hero">
-        <h1>Every Coin Has a Story</h1>
-        <p>سوق عالمي C2C يربط جامعي العملات ومحبي التاريخ في فلسطين والعالم.</p>
-    </div>
+<div class="feature" id="about"><section class="section">
+<div class="eyebrow" data-en="Why MILL" data-ar="لماذا MILL؟">Why MILL</div><h2 style="color:white" data-en="A marketplace built for collectors." data-ar="سوق إلكتروني صُمم لهواة جمع العملات.">A marketplace built for collectors.</h2><p class="intro">MILL connects individual buyers and sellers through a specialist coin marketplace, with clear information and a focus on collecting responsibly.</p>
+<div class="feature-grid">
+<div class="feature-item"><b>Peer-to-peer marketplace</b><p>Individual collectors create listings and connect with buyers. MILL provides the marketplace platform rather than owning the listed coins.</p></div>
+<div class="feature-item"><b>Stories behind the coins</b><p>Listings are designed to include origin, date or period, condition, images, and historical context where known.</p></div>
+<div class="feature-item"><b>Trust comes first</b><p>Clear policies, seller profiles, reporting, and careful review support a more transparent collector experience.</p></div>
+</div>
+</section></div>
 
-    <div class="container" id="aboutSection" style="display:none;">
-        <div class="mission-vision">
-            <div class="card">
-                <h3>رؤيتنا (Vision)</h3>
-                <p>أن نصبح المنصة العالمية الأكثر موثوقية لتجارة العملات النادرة والتاريخية، رابطين الهواة عبر الأجيال.</p>
-            </div>
-            <div class="card">
-                <h3>رسالتنا (Mission)</h3>
-                <p>توفير سوق رقمي آمن وسهل للاكتشاف، والبيع، والشراء، مع مشاركة القصص التاريخية الكامنة وراء كل عملة.</p>
-            </div>
-        </div>
-    </div>
+<section class="section" id="auctions">
+<div class="section-head"><div><div class="eyebrow" data-en="Special events" data-ar="فعاليات مميزة">Special events</div><h2 data-en="Upcoming Auction" data-ar="المزاد القادم">Upcoming Auction</h2><p>Subscribers can receive auction announcements by email once MILL is connected to an email delivery service.</p></div><span class="pill">SCHEDULED BY MILL</span></div>
+<div id="auctionArea"></div>
+</section>
 
-    <div class="container" id="marketSection">
-        <div class="actions-bar">
-            <h2>سوق العملات المتاح</h2>
-            <div>
-                <button class="btn" onclick="checkSellerAndSell()">+ اعرض عملتك للبيع</button>
-                <button class="btn btn-secondary" onclick="openModal('cartModal')">🛒 السلة (<span id="cartCount">0</span>)</button>
-            </div>
-        </div>
+<section class="newsletter" id="newsletter"><div class="newsletter-inner">
+<div class="eyebrow" data-en="Stay in the loop" data-ar="ابقَ على اطلاع">Stay in the loop</div><h2 data-en="Join the MILL Collector List" data-ar="انضم إلى قائمة هواة جمع العملات في MILL">Join the MILL Collector List</h2>
+<p data-en="Subscribe to receive coin highlights, marketplace news, and announcements when a new auction is scheduled. You can choose the updates you want and unsubscribe at any time." data-ar="اشترك لتصلك أبرز العملات وأخبار السوق وإعلانات المزادات الجديدة. يمكنك إلغاء الاشتراك في أي وقت.">Subscribe to receive coin highlights, marketplace news, and announcements when a new auction is scheduled. You can choose the updates you want and unsubscribe at any time.</p>
+<form id="subscribeForm">
+<div class="formrow"><input class="field" id="subName" type="text" placeholder="Your name (optional)" aria-label="Your name"><input class="field" id="subEmail" type="email" placeholder="Your email address" required aria-label="Email address"><button class="btn gold" type="submit" data-en="Subscribe" data-ar="اشتراك">Subscribe</button></div>
+<label class="check"><input type="checkbox" id="subConsent" required> I agree to receive MILL newsletter and auction announcement emails. I understand I can unsubscribe at any time.</label>
+<div class="status" id="subStatus" aria-live="polite"></div>
+</form>
+</div></section>
 
-        <div class="filters">
-            <input type="text" id="searchInput" placeholder="ابحث باسم العملة أو الحقبة..." oninput="filterCoins()">
-            <select id="countryFilter" onchange="filterCoins()">
-                <option value="">جميع الدول</option>
-                <option value="فلسطين">فلسطين</option>
-                <option value="الرومان">الرومان</option>
-                <option value="اليونان">اليونان</option>
-                <option value="العالمي">عملات دولية</option>
-            </select>
-            <select id="metalFilter" onchange="filterCoins()">
-                <option value="">جميع المعادن</option>
-                <option value="ذهب">ذهب</option>
-                <option value="فضة">فضة</option>
-                <option value="برونز">برونز</option>
-            </select>
-        </div>
+<section class="section" id="contact">
+<div class="eyebrow" data-en="Get in touch" data-ar="تواصل معنا">Get in touch</div><h2 data-en="Contact MILL" data-ar="تواصل مع MILL">Contact MILL</h2><p class="intro">For marketplace questions, seller enquiries, listing reports, or support, use the contact details configured by the MILL team before public launch.</p>
+<div class="notice">Project prototype: replace this notice with the team's dedicated project email address and verified support channels. Do not publish personal login credentials.</div>
+</section>
 
-        <div class="coin-grid" id="coinGrid"></div>
-    </div>
+<div class="section" style="padding-top:0">
+<div class="admin">
+<h3 data-en="Admin Console · Auction Manager" data-ar="لوحة الإدارة · إدارة المزادات">Admin Console · Auction Manager</h3>
+<p class="intro">Demo control panel for the project team. Create an auction announcement and set its start date. This local prototype stores data in this browser only.</p>
+<div class="admin-grid">
+<div><label for="aTitle">Auction title</label><input id="aTitle" placeholder="e.g. Palestinian and Regional Coins"></div>
+<div><label for="aDate">Auction start date and time</label><input id="aDate" type="datetime-local"></div>
+<div><label for="aCoin">Featured coin / lot</label><input id="aCoin" placeholder="e.g. Lot 001 — historic coin"></div>
+<div><label for="aBid">Starting bid (USD)</label><input id="aBid" type="number" min="0" step="0.01" placeholder="e.g. 50"></div>
+<div style="grid-column:1/-1"><label for="aDesc">Auction description</label><textarea id="aDesc" placeholder="Describe the lot, seller-provided details, and any conditions."></textarea></div>
+</div>
+<div class="admin-actions"><button class="btn gold" onclick="saveAuction()">Save auction</button><button class="btn outline" onclick="clearAuction()">Remove current auction</button><button class="btn outline" onclick="showSubscribers()">View demo subscribers</button></div>
+<div class="status" id="adminStatus" aria-live="polite"></div>
+<div id="subList" class="notice hidden"></div>
+</div>
+</div>
 
-    <!-- نافذة تسجيل البائع (جديد) -->
-    <div class="modal" id="registerModal">
-        <div class="modal-content">
-            <h3>تسجيل عضوية بائع (بدون رسوم)</h3>
-            <p style="font-size:0.85rem; color:#888;">سجّل بياناتك لتتمكن من عرض عملاتك فوراً في السوق.</p>
-            <div class="form-group">
-                <label>الاسم الكامل:</label>
-                <input type="text" id="sellerName" placeholder="أدخل اسمك أو اسم المعرض">
-            </div>
-            <div class="form-group">
-                <label>البريد الإلكتروني:</label>
-                <input type="email" id="sellerEmail" placeholder="example@mail.com">
-            </div>
-            <button class="btn" onclick="registerSeller()">تأكيد التسجيل</button>
-            <button class="btn btn-secondary" onclick="closeModal('registerModal')">إلغاء</button>
-        </div>
-    </div>
 
-    <!-- نافذة إضافة عملة -->
-    <div class="modal" id="sellModal">
-        <div class="modal-content">
-            <h3>اعرض عملتك للبيع (C2C)</h3>
-            <div class="form-group">
-                <label>اسم العملة أو حكايتها:</label>
-                <input type="text" id="coinTitle" placeholder="مثال: ليرة فلسطينية 1927">
-            </div>
-            <div class="form-group">
-                <label>الدولة / الحقبة:</label>
-                <select id="coinCountry">
-                    <option value="فلسطين">فلسطين</option>
-                    <option value="الرومان">الرومان</option>
-                    <option value="اليونان">اليونان</option>
-                    <option value="العالمي">دولي</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <label>المعدن:</label>
-                <select id="coinMetal">
-                    <option value="فضة">فضة</option>
-                    <option value="ذهب">ذهب</option>
-                    <option value="برونز">برونز</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <label>السعر المطلوب ($):</label>
-                <input type="number" id="coinPrice" value="50" oninput="calculateCommission()">
-                <div class="calc-box" id="commissionBox">
-                    العمولة المقررة للمنصة (5%): $2.50 | صافي ربحك: $47.50
-                </div>
-            </div>
-            <div class="form-group">
-                <label>رابط الدفع المباشر (PayPal/WhatsApp):</label>
-                <input type="text" id="coinPayment" placeholder="رابط الدفع أو الواتساب">
-            </div>
-            <button class="btn" onclick="listCoin()">نشر العملة في السوق</button>
-            <button class="btn btn-secondary" onclick="closeModal('sellModal')">إلغاء</button>
-        </div>
-    </div>
+<style>
+.extra-tools{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:10px;margin:18px 0}.extra-tools input,.extra-tools select{padding:12px;border:1px solid var(--line);background:white;min-width:0}.extra-panel{background:#fff;border:1px solid var(--line);padding:24px;margin:22px 0}.extra-panel h2{margin-top:0}.policy-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.policy-card{background:#fff;border:1px solid var(--line);padding:20px}.cart-line{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:10px 0;font:13px Arial,sans-serif}.extra-panel p,.policy-card p,.extra-panel li{font:13px/1.7 Arial,sans-serif;color:#625f58}.extra-panel input,.extra-panel textarea,.extra-panel select{width:100%;padding:12px;border:1px solid var(--line);margin:5px 0 12px;background:white;font:13px Arial,sans-serif}.extra-panel textarea{min-height:80px}.extra-actions{display:flex;gap:8px;flex-wrap:wrap}.extra-note{background:#fff8e9;border-left:3px solid var(--gold);padding:12px;font:12px/1.6 Arial,sans-serif;margin:12px 0}
+@media(max-width:700px){.extra-tools{grid-template-columns:1fr}.policy-grid{grid-template-columns:1fr}}
+</style>
+<section class="section" id="seller"><div class="eyebrow" data-en="For collectors" data-ar="لهواة الجمع">For collectors</div><h2 data-en="Become a MILL Seller" data-ar="انضم كبائع في MILL">Become a MILL Seller</h2><p class="intro" data-en="Apply to list collectible coins. Seller applications in this academic prototype are demonstrations only." data-ar="قدّم طلباً لعرض عملاتك. طلبات البائعين في هذا النموذج الأكاديمي تجريبية فقط.">Apply to list collectible coins. Seller applications in this academic prototype are demonstrations only.</p><div class="extra-panel"><form id="sellerForm"><label data-en="Full name" data-ar="الاسم الكامل">Full name</label><input required id="sellerName"><label data-en="Email" data-ar="البريد الإلكتروني">Email</label><input type="email" required id="sellerEmail"><label data-en="Country / region" data-ar="الدولة / المنطقة">Country / region</label><input required id="sellerCountry"><label data-en="What types of coins do you collect?" data-ar="ما أنواع العملات التي تجمعها؟">What types of coins do you collect?</label><textarea id="sellerInfo"></textarea><button class="btn gold" type="submit" data-en="Submit seller application" data-ar="إرسال طلب البائع">Submit seller application</button><div class="status" id="sellerStatus"></div></form><div class="extra-note" data-en="Demo only: this form saves on this device only. It does not create a seller account or send an application to MILL." data-ar="تجريبي فقط: يُحفظ هذا النموذج على هذا الجهاز فقط، ولا ينشئ حساب بائع ولا يرسل الطلب إلى MILL.">Demo only: this form saves on this device only. It does not create a seller account or send an application to MILL.</div></div></section>
+<section class="section" id="shop-tools"><div class="section-head"><div><div class="eyebrow" data-en="Explore" data-ar="استكشف">Explore</div><h2 data-en="Search & Categories" data-ar="البحث والتصنيفات">Search & Categories</h2></div></div><div class="extra-tools"><input id="coinSearch" placeholder="Search coins / ابحث عن عملة"><select id="coinCategory"><option value="all">All categories / كل التصنيفات</option><option value="ancient">Ancient / قديمة</option><option value="world">World coins / عالمية</option><option value="commemorative">Commemorative / تذكارية</option></select><select id="coinSort"><option value="default">Featured / مميزة</option><option value="low">Price: low to high / السعر تصاعدياً</option><option value="high">Price: high to low / السعر تنازلياً</option></select><button class="btn outline" id="cartOpen">Cart (<span id="cartCount">0</span>) / السلة</button></div><div class="extra-note" data-en="Search and cart are interactive prototype features. Sample products are not real offers." data-ar="البحث والسلة وظائف تجريبية تفاعلية. المنتجات المعروضة عينات وليست عروضاً حقيقية.">Search and cart are interactive prototype features. Sample products are not real offers.</div></section>
+<section class="section" id="policies"><div class="eyebrow" data-en="Customer information" data-ar="معلومات العملاء">Customer information</div><h2 data-en="Policies & Customer Care" data-ar="السياسات وخدمة العملاء">Policies & Customer Care</h2><div class="policy-grid">
+<div class="policy-card"><h3 data-en="Privacy Policy" data-ar="سياسة الخصوصية">Privacy Policy</h3><p data-en="This prototype stores demo form entries in the current browser only. Do not enter sensitive personal or payment information. A production MILL service would publish its data controller, purposes, retention periods, user rights, and contact details before collecting customer data." data-ar="يحفظ هذا النموذج الإدخالات التجريبية في المتصفح الحالي فقط. لا تدخل معلومات شخصية حساسة أو بيانات دفع. يجب على الخدمة الفعلية نشر هوية مسؤول البيانات وأغراض الاستخدام وفترات الاحتفاظ وحقوق المستخدم ووسيلة التواصل قبل جمع بيانات العملاء.">This prototype stores demo form entries in the current browser only. Do not enter sensitive personal or payment information. A production MILL service would publish its data controller, purposes, retention periods, user rights, and contact details before collecting customer data.</p></div>
+<div class="policy-card"><h3 data-en="Terms & Conditions" data-ar="الشروط والأحكام">Terms & Conditions</h3><p data-en="Sellers must provide accurate descriptions and have lawful ownership and authority to list each coin. Listings may be reviewed or removed. MILL does not authenticate coins in this prototype and does not guarantee seller claims. Users must comply with applicable laws." data-ar="يجب على البائع تقديم وصف دقيق وامتلاك حق قانوني في عرض كل عملة. قد تتم مراجعة الإعلانات أو إزالتها. لا تقوم MILL بتوثيق أصالة العملات في هذا النموذج ولا تضمن ادعاءات البائعين. يجب على المستخدمين الالتزام بالقوانين المعمول بها.">Sellers must provide accurate descriptions and have lawful ownership and authority to list each coin. Listings may be reviewed or removed. MILL does not authenticate coins in this prototype and does not guarantee seller claims. Users must comply with applicable laws.</p></div>
+<div class="policy-card"><h3 data-en="Delivery Policy" data-ar="سياسة التوصيل">Delivery Policy</h3><p data-en="Shipping is arranged by the seller only after confirming that the carrier accepts coins on the selected route. Availability, customs requirements, tracking, costs, and delivery estimates vary by destination. MILL does not promise worldwide shipping." data-ar="يرتب البائع الشحن بعد التأكد من قبول شركة النقل للعملات على المسار المحدد. تختلف الإتاحة والمتطلبات الجمركية والتتبع والتكاليف ومدة التوصيل حسب الوجهة. لا تضمن MILL الشحن إلى جميع دول العالم.">Shipping is arranged by the seller only after confirming that the carrier accepts coins on the selected route. Availability, customs requirements, tracking, costs, and delivery estimates vary by destination. MILL does not promise worldwide shipping.</p></div>
+<div class="policy-card"><h3 data-en="Returns & Refunds" data-ar="الإرجاع واسترداد الأموال">Returns & Refunds</h3><p data-en="For the prototype, no payment or refund is processed. In a live service, buyers would report non-delivery, material differences, or suspected counterfeit concerns through customer support, with evidence and timelines set in the final policy and applicable consumer law." data-ar="في النموذج التجريبي لا تتم معالجة الدفع أو الاسترداد. في الخدمة الفعلية، يمكن للمشتري الإبلاغ عن عدم الاستلام أو الاختلاف الجوهري أو الاشتباه بالتزوير عبر الدعم، وفق أدلة ومواعيد تحددها السياسة النهائية وقوانين حماية المستهلك.">For the prototype, no payment or refund is processed. In a live service, buyers would report non-delivery, material differences, or suspected counterfeit concerns through customer support, with evidence and timelines set in the final policy and applicable consumer law.</p></div></div></section>
+<section class="section" id="checkout"><div class="eyebrow" data-en="Order preview" data-ar="معاينة الطلب">Order preview</div><h2 data-en="Shopping Cart & Demo Checkout" data-ar="سلة التسوق وإتمام الطلب التجريبي">Shopping Cart & Demo Checkout</h2><div class="extra-panel"><div id="cartItems"></div><div class="extra-actions"><button class="btn gold" id="checkoutBtn" data-en="Continue to demo checkout" data-ar="متابعة إلى إتمام الطلب التجريبي">Continue to demo checkout</button><button class="btn outline" id="clearCart" data-en="Clear cart" data-ar="إفراغ السلة">Clear cart</button></div><div id="checkoutArea"></div><div class="extra-note" data-en="No real order is submitted and no payment is collected. This is a classroom demonstration." data-ar="لا يتم إرسال طلب حقيقي ولا تحصيل أي دفعة. هذه واجهة للعرض الأكاديمي.">No real order is submitted and no payment is collected. This is a classroom demonstration.</div></div></section>
 
-    <!-- نافذة السلة -->
-    <div class="modal" id="cartModal">
-        <div class="modal-content">
-            <h3>سلة المشتريات</h3>
-            <div id="cartItems">السلة فارغة</div>
-            <button class="btn" onclick="checkout()">تأكيد وإتمام الطلب</button>
-            <button class="btn btn-secondary" onclick="closeModal('cartModal')">إغلاق</button>
-        </div>
-    </div>
+<footer class="footer" id="footer"><div class="footer-inner">
+<div><a class="brand" href="#home" style="color:white">MILL<small>THE WORLD OF RARE COINS</small></a><p>“Every Coin Has a Story.” A global C2C marketplace concept launched from Palestine, connecting collectors with individual sellers around the world.</p></div>
+<div class="footer-links"><a href="#coins">Marketplace</a><a href="#auctions">Auctions</a><a href="#newsletter">Newsletter</a><a href="#about">About Us</a><a href="#contact">Contact</a></div>
+</div></footer>
+<div class="legal">MILL is a marketplace concept. Listings, auction items, prices, and seller details shown in this prototype are demonstration content unless explicitly identified and verified as live. Coins may be subject to cultural-property, export, import, customs, sanctions, and postal rules. Users must ensure lawful ownership and shipping eligibility. MILL does not claim to authenticate or grade coins through this prototype.</div>
 
-    <!-- نافذة الإدارة -->
-    <div class="modal" id="adminModal">
-        <div class="modal-content">
-            <h3>لوحة الإدارة والأرباح</h3>
-            <p>إجمالي المبيعات (GMV): <strong id="totalGMV">$0.00</strong></p>
-            <p>صافي أرباح المنصة (العمولة 5%): <strong id="totalCommission">$0.00</strong></p>
-            <h4>البائعون المسجلون:</h4>
-            <div id="sellerList" style="font-size:0.85rem; color:#aaa; margin-bottom:15px;">لا يوجد بائعون بعد.</div>
-            <button class="btn btn-secondary" onclick="clearData()">تصفير البيانات</button>
-            <button class="btn btn-secondary" onclick="closeModal('adminModal')">إغلاق</button>
-        </div>
-    </div>
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true"><div class="modalbox"><button class="close" onclick="closeModal()" aria-label="Close">×</button><div id="modalContent"></div></div></div>
 
-    <script>
-        let currentUser = JSON.parse(localStorage.getItem('mill_user')) || null;
-        let registeredSellers = JSON.parse(localStorage.getItem('mill_sellers')) || [];
-        
-        let coins = JSON.parse(localStorage.getItem('mill_coins')) || [
-            { id: 1, title: 'ليرة فلسطينية نادرة من الفضة (1927)', country: 'فلسطين', metal: 'فضة', price: 120, seller: 'أحمد', payment: '#' },
-            { id: 2, title: 'دينار بيزنطي ذهبي خالص', country: 'الرومان', metal: 'ذهب', price: 450, seller: 'سارة', payment: '#' }
-        ];
+<script>
+const KEY_SUB='mill_demo_subscribers_v1', KEY_AUC='mill_demo_auction_v1';
+function getSubs(){try{return JSON.parse(localStorage.getItem(KEY_SUB)||'[]')}catch(e){return []}}
+function getAuction(){try{return JSON.parse(localStorage.getItem(KEY_AUC)||'null')}catch(e){return null}}
+function showMsg(id,msg){document.getElementById(id).textContent=msg}
+document.getElementById('subscribeForm').addEventListener('submit',e=>{
+ e.preventDefault();const email=document.getElementById('subEmail').value.trim().toLowerCase();
+ const name=document.getElementById('subName').value.trim();
+ if(!email||!document.getElementById('subConsent').checked)return;
+ const subs=getSubs();if(subs.some(x=>x.email===email)){showMsg('subStatus','This email is already on the local demo subscriber list.');return}
+ subs.push({name,email,joined:new Date().toISOString(),consent:true});localStorage.setItem(KEY_SUB,JSON.stringify(subs));
+ showMsg('subStatus','Thank you — your subscription is saved in this browser demo. Live emails are not sent until an email service is connected.');
+ e.target.reset();
+});
+function saveAuction(){
+ const title=document.getElementById('aTitle').value.trim(),date=document.getElementById('aDate').value,coin=document.getElementById('aCoin').value.trim(),bid=document.getElementById('aBid').value,desc=document.getElementById('aDesc').value.trim();
+ if(!title||!date||!coin||!bid){showMsg('adminStatus','Please enter the auction title, date, featured lot, and starting bid.');return}
+ const d=new Date(date);if(Number.isNaN(d.getTime())||d.getTime()<=Date.now()){showMsg('adminStatus','Choose a future date and time for the auction.');return}
+ const a={title,date,coin,bid:Number(bid).toFixed(2),desc,created:new Date().toISOString()};
+ localStorage.setItem(KEY_AUC,JSON.stringify(a));renderAuction();
+ showMsg('adminStatus','Auction saved in this browser demo. No email or push notification has been sent.');
+}
+function clearAuction(){localStorage.removeItem(KEY_AUC);renderAuction();showMsg('adminStatus','Current demo auction removed.')}
+function renderAuction(){
+ const a=getAuction(),area=document.getElementById('auctionArea');
+ if(!a){area.innerHTML='<div class="empty">No auction has been scheduled yet. The MILL team can add one from the Admin Console below.</div>';return}
+ const date=new Date(a.date);
+ area.innerHTML=`<div class="auction-panel"><img src="https://images.unsplash.com/photo-1605792657660-596af9009e82?auto=format&fit=crop&w=1000&q=80" alt="Auction coin illustration"><div class="auction-info"><div class="tag">Upcoming MILL auction · Demo</div><h3>${esc(a.title)}</h3><p class="intro">${esc(a.desc||'Discover this featured lot in the upcoming MILL auction.')}</p><p><b>Featured lot:</b> ${esc(a.coin)}</p><p><b>Starting bid:</b> US$ ${esc(a.bid)}</p><p><b>Starts:</b> ${date.toLocaleString()}</p><div class="countdown" id="countdown"></div><span class="pill">ANNOUNCEMENT PREVIEW</span><p class="check">Newsletter subscribers would receive this announcement after a real email provider is connected.</p></div></div>`;
+ updateCountdown();
+}
+function updateCountdown(){const a=getAuction(),el=document.getElementById('countdown');if(!a||!el)return;const diff=new Date(a.date).getTime()-Date.now();if(diff<=0){el.textContent='Auction start time reached';return}const days=Math.floor(diff/86400000),hours=Math.floor(diff%86400000/3600000),mins=Math.floor(diff%3600000/60000);el.innerHTML=`<span>${days}<small>DAYS</small></span><span>${hours}<small>HOURS</small></span><span>${mins}<small>MINUTES</small></span>`}
+function showSubscribers(){const box=document.getElementById('subList'),subs=getSubs();box.classList.remove('hidden');box.innerHTML='<b>Local demo subscribers ('+subs.length+')</b><br>'+(subs.length?subs.map(s=>esc(s.name||'Subscriber')+' — '+esc(s.email)).join('<br>'):'No subscriptions yet.')+'<br><br><span>These records exist only in this browser. They are not a production mailing list.</span>'}
+function showListing(title,price){openModal(`<div class="eyebrow">Marketplace listing · Demo</div><h3>${esc(title)}</h3><p>This sample listing demonstrates a coin detail view. A live listing must include seller information, accurate photographs, country/period, condition, provenance details where applicable, and shipping eligibility.</p><p><b>Asking price:</b> US$ ${esc(price)}</p><div class="notice">Demo only — no purchase or payment is processed.</div><button class="btn gold" onclick="closeModal()">Continue browsing</button>`)}
+function openAccount(){openModal('<div class="eyebrow">MILL account</div><h3>Buyer & Seller Accounts</h3><p>Account registration and seller onboarding will be enabled through the selected website platform or membership system in the production build.</p><div class="notice">This prototype does not create secure user accounts or process orders.</div><button class="btn gold" onclick="closeModal()">Got it</button>')}
+function openModal(html){document.getElementById('modalContent').innerHTML=html;document.getElementById('modal').classList.remove('hidden')}
+function closeModal(){document.getElementById('modal').classList.add('hidden')}
+function esc(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+renderAuction();setInterval(updateCountdown,60000);
+</script>
+\n<script>
+let millLang=localStorage.getItem('mill_language')||'en';
+function applyLanguage(lang){
+ millLang=lang;localStorage.setItem('mill_language',lang);
+ document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+ document.body.style.fontFamily=lang==='ar'?"Tahoma, Arial, sans-serif":"Georgia, 'Times New Roman', serif";
+ document.querySelectorAll('[data-en][data-ar]').forEach(el=>{el.innerHTML=el.dataset[lang]});
+ const toggle=document.getElementById('langToggle');if(toggle)toggle.textContent=lang==='en'?'العربية':'English';
+ const email=document.getElementById('subEmail');if(email)email.placeholder=lang==='ar'?'البريد الإلكتروني':'Your email address';
+ const name=document.getElementById('subName');if(name)name.placeholder=lang==='ar'?'الاسم (اختياري)':'Your name (optional)';
+ const consent=document.querySelector('label.check');if(consent)consent.lastChild.textContent=lang==='ar'?' أوافق على استلام النشرة البريدية وإعلانات المزادات من MILL، ويمكنني إلغاء الاشتراك في أي وقت.':' I agree to receive MILL newsletter and auction announcement emails. I understand I can unsubscribe at any time.';
+ renderAuction();
+}
+function toggleLanguage(){applyLanguage(millLang==='en'?'ar':'en')}
+const oldRenderAuction=renderAuction;
+renderAuction=function(){
+ const a=getAuction(),area=document.getElementById('auctionArea');if(!area)return;
+ if(!a){area.innerHTML=millLang==='ar'?'<div class="empty">لم يتم تحديد مزاد بعد. يمكن لفريق MILL إضافة مزاد من لوحة الإدارة أدناه.</div>':'<div class="empty">No auction has been scheduled yet. The MILL team can add one from the Admin Console below.</div>';return}
+ const date=new Date(a.date);
+ if(millLang==='ar') area.innerHTML=`<div class="auction-panel"><img src="https://images.unsplash.com/photo-1605792657660-596af9009e82?auto=format&fit=crop&w=1000&q=80" alt="صورة توضيحية لعملة"><div class="auction-info"><div class="tag">مزاد MILL القادم · نسخة تجريبية</div><h3>${esc(a.title)}</h3><p class="intro">${esc(a.desc||'اكتشف القطعة المميزة في مزاد MILL القادم.')}</p><p><b>القطعة:</b> ${esc(a.coin)}</p><p><b>سعر البداية:</b> ${esc(a.bid)} دولار أمريكي</p><p><b>موعد البداية:</b> ${date.toLocaleString('ar')}</p><div class="countdown" id="countdown"></div><span class="pill">معاينة الإعلان</span><p class="check">سيصل هذا الإعلان إلى المشتركين بعد ربط خدمة بريد إلكتروني حقيقية.</p></div></div>`;
+ else area.innerHTML=`<div class="auction-panel"><img src="https://images.unsplash.com/photo-1605792657660-596af9009e82?auto=format&fit=crop&w=1000&q=80" alt="Auction coin illustration"><div class="auction-info"><div class="tag">Upcoming MILL auction · Demo</div><h3>${esc(a.title)}</h3><p class="intro">${esc(a.desc||'Discover this featured lot in the upcoming MILL auction.')}</p><p><b>Featured lot:</b> ${esc(a.coin)}</p><p><b>Starting bid:</b> US$ ${esc(a.bid)}</p><p><b>Starts:</b> ${date.toLocaleString()}</p><div class="countdown" id="countdown"></div><span class="pill">ANNOUNCEMENT PREVIEW</span><p class="check">Newsletter subscribers would receive this announcement after a real email provider is connected.</p></div></div>`;
+ updateCountdown();
+};
+const originalShowListing=showListing;
+showListing=function(title,price){if(millLang==='ar')openModal(`<div class="eyebrow">إعلان في السوق · تجريبي</div><h3>${esc(title)}</h3><p>هذا الإعلان عينة لعرض تفاصيل العملة. يجب أن يتضمن الإعلان الحقيقي معلومات البائع والصور الدقيقة والبلد والفترة والحالة ومعلومات المصدر عند توفرها.</p><p><b>السعر:</b> ${esc(price)} دولار أمريكي</p><div class="notice">نسخة تجريبية — لا تتم معالجة أي عملية شراء أو دفع.</div><button class="btn gold" onclick="closeModal()">متابعة التصفح</button>`);else originalShowListing(title,price)};
+applyLanguage(millLang);
+</script>
 
-        let cart = [];
-        let totalGMV = parseFloat(localStorage.getItem('mill_gmv')) || 0;
-        let totalCommission = parseFloat(localStorage.getItem('mill_commission')) || 0;
 
-        function showSection(sec) {
-            document.getElementById('marketSection').style.display = sec === 'market' ? 'block' : 'none';
-            document.getElementById('aboutSection').style.display = sec === 'about' ? 'block' : 'none';
-        }
+<script>
+const MILL_CART_KEY='mill_cart_demo_v1';
+function cartRead(){try{return JSON.parse(localStorage.getItem(MILL_CART_KEY)||'[]')}catch(e){return []}}
+function cartWrite(a){localStorage.setItem(MILL_CART_KEY,JSON.stringify(a));cartRender()}
+function cartRender(){const a=cartRead(),count=a.reduce((n,x)=>n+x.qty,0);const c=document.getElementById('cartCount');if(c)c.textContent=count;const box=document.getElementById('cartItems');if(!box)return;if(!a.length){box.innerHTML='<div class="empty">Your cart is empty / سلة التسوق فارغة.</div>';return}box.innerHTML=a.map((x,i)=>`<div class="cart-line"><span>${esc(x.name)} × ${x.qty}</span><b>US$ ${(x.price*x.qty).toFixed(2)}</b><button class="smallbtn" onclick="cartRemove(${i})">Remove / حذف</button></div>`).join('')+`<p><b>Total / الإجمالي: US$ ${a.reduce((n,x)=>n+x.price*x.qty,0).toFixed(2)}</b></p>`}
+function cartRemove(i){const a=cartRead();a.splice(i,1);cartWrite(a)}
+document.querySelectorAll('#coinGrid .coin').forEach((card,i)=>{const b=card.querySelector('.price-row');if(!b)return;const name=card.querySelector('h3').textContent;const price=Number((card.querySelector('.price').textContent.match(/[0-9.]+/)||['0'])[0]);const add=document.createElement('button');add.className='smallbtn';add.textContent='ADD TO CART / أضف للسلة';add.onclick=()=>{const a=cartRead(),old=a.find(x=>x.name===name);if(old)old.qty++;else a.push({name,price,qty:1});cartWrite(a);document.getElementById('cartItems').scrollIntoView({behavior:'smooth',block:'center'})};b.appendChild(add);card.dataset.category=i===0?'ancient':i===1?'world':'commemorative';card.dataset.search=(name+' '+card.innerText).toLowerCase()});
+function filterCoins(){const q=document.getElementById('coinSearch').value.toLowerCase(),cat=document.getElementById('coinCategory').value;document.querySelectorAll('#coinGrid .coin').forEach(c=>{c.style.display=(c.dataset.search.includes(q)&&(cat==='all'||c.dataset.category===cat))?'':'none'})}
+document.getElementById('coinSearch').addEventListener('input',filterCoins);document.getElementById('coinCategory').addEventListener('change',filterCoins);
+document.getElementById('coinSort').addEventListener('change',e=>{const grid=document.getElementById('coinGrid'),cards=[...grid.children];cards.sort((a,b)=>{const pa=Number((a.querySelector('.price').textContent.match(/[0-9.]+/)||['0'])[0]),pb=Number((b.querySelector('.price').textContent.match(/[0-9.]+/)||['0'])[0]);return e.target.value==='low'?pa-pb:e.target.value==='high'?pb-pa:0});cards.forEach(c=>grid.appendChild(c))});
+document.getElementById('cartOpen').onclick=()=>document.getElementById('checkout').scrollIntoView({behavior:'smooth'});document.getElementById('clearCart').onclick=()=>cartWrite([]);
+document.getElementById('checkoutBtn').onclick=()=>{const a=cartRead(),area=document.getElementById('checkoutArea');if(!a.length){area.innerHTML='<p>Please add an item first / أضف عملة إلى السلة أولاً.</p>';return}area.innerHTML='<h3>Demo checkout / إتمام الطلب التجريبي</h3><label>Name / الاسم</label><input id="demoBuyer" placeholder="Your name"><label>Email / البريد الإلكتروني</label><input id="demoBuyerEmail" type="email" placeholder="name@example.com"><p>This is a demonstration only. No payment details are requested.</p><button class="btn gold" id="placeDemo">Place demo order / تأكيد الطلب التجريبي</button><div id="demoOrderStatus" class="status"></div>';document.getElementById('placeDemo').onclick=()=>{if(!document.getElementById('demoBuyer').value.trim()||!document.getElementById('demoBuyerEmail').value.includes('@')){document.getElementById('demoOrderStatus').textContent='Enter a name and valid email / أدخل الاسم وبريداً صحيحاً.';return}document.getElementById('demoOrderStatus').textContent='Demo order completed on this device only. No real order or payment was made. / تم تسجيل طلب تجريبي على هذا الجهاز فقط، دون طلب أو دفع حقيقي.';cartWrite([])}};
+document.getElementById('sellerForm').addEventListener('submit',e=>{e.preventDefault();const a=JSON.parse(localStorage.getItem('mill_seller_apps_demo')||'[]');a.push({name:sellerName.value,email:sellerEmail.value,country:sellerCountry.value,info:sellerInfo.value});localStorage.setItem('mill_seller_apps_demo',JSON.stringify(a));sellerStatus.textContent='Demo application saved on this device only. / تم حفظ الطلب التجريبي على هذا الجهاز فقط.';e.target.reset()});
+cartRender();
+</script>
 
-        function openModal(id) { document.getElementById(id).style.display = 'flex'; }
-        function closeModal(id) { document.getElementById(id).style.display = 'none'; }
-
-        function checkSellerAndSell() {
-            if (!currentUser) {
-                alert('يرجى التسجيل كبائع أولاً لعرض عملاتك.');
-                openModal('registerModal');
-            } else {
-                openModal('sellModal');
-            }
-        }
-
-        function registerSeller() {
-            const name = document.getElementById('sellerName').value;
-            const email = document.getElementById('sellerEmail').value;
-
-            if (!name || !email) return alert('يرجى ملء جميع الحقول!');
-
-            currentUser = { name, email };
-            localStorage.setItem('mill_user', JSON.stringify(currentUser));
-            
-            registeredSellers.push(currentUser);
-            localStorage.setItem('mill_sellers', JSON.stringify(registeredSellers));
-
-            closeModal('registerModal');
-            updateUserBadge();
-            alert('تم التسجيل بنجاح! يمكنك الآن عرض عملاتك.');
-        }
-
-        function updateUserBadge() {
-            if (currentUser) {
-                document.getElementById('userBadge').innerText = `أهلاً، ${currentUser.name}`;
-                document.getElementById('regBtn').innerText = 'تعديل البيانات';
-            }
-        }
-
-        function calculateCommission() {
-            const price = parseFloat(document.getElementById('coinPrice').value) || 0;
-            const comm = (price * 0.05).toFixed(2);
-            const net = (price - comm).toFixed(2);
-            document.getElementById('commissionBox').innerText = `العمولة المقررة للمنصة (5%): $${comm} | صافي ربحك: $${net}`;
-        }
-
-        function renderCoins() {
-            const grid = document.getElementById('coinGrid');
-            grid.innerHTML = '';
-            coins.forEach(coin => {
-                const card = document.createElement('div');
-                card.className = 'coin-card';
-                card.innerHTML = `
-                    <div>
-                        <div class="coin-img-placeholder">🪙</div>
-                        <h4>${coin.title}</h4>
-                        <div style="font-size:0.8rem; color:#888;">المنشأ: ${coin.country} | المعدن: ${coin.metal}</div>
-                        <div class="coin-price">$${coin.price}</div>
-                        <div style="font-size:0.85rem; color:#aaa;">البائع: ${coin.seller}</div>
-                    </div>
-                    <button class="btn" style="margin-top:1rem; width:100%;" onclick="addToCart(${coin.id})">أضف إلى السلة</button>
-                `;
-                grid.appendChild(card);
-            });
-            localStorage.setItem('mill_coins', JSON.stringify(coins));
-        }
-
-        function filterCoins() {
-            const query = document.getElementById('searchInput').value.toLowerCase();
-            const country = document.getElementById('countryFilter').value;
-            const metal = document.getElementById('metalFilter').value;
-
-            const filtered = coins.filter(c => {
-                return (c.title.toLowerCase().includes(query)) &&
-                       (country === '' || c.country === country) &&
-                       (metal === '' || c.metal === metal);
-            });
-
-            const grid = document.getElementById('coinGrid');
-            grid.innerHTML = '';
-            filtered.forEach(coin => {
-                const card = document.createElement('div');
-                card.className = 'coin-card';
-                card.innerHTML = `
-                    <div>
-                        <div class="coin-img-placeholder">🪙</div>
-                        <h4>${coin.title}</h4>
-                        <div style="font-size:0.8rem; color:#888;">المنشأ: ${coin.country} | المعدن: ${coin.metal}</div>
-                        <div class="coin-price">$${coin.price}</div>
-                        <div style="font-size:0.85rem; color:#aaa;">البائع: ${coin.seller}</div>
-                    </div>
-                `;
-                grid.appendChild(card);
-            });
-        }
-
-        function listCoin() {
-            const title = document.getElementById('coinTitle').value;
-            const country = document.getElementById('coinCountry').value;
-            const metal = document.getElementById('coinMetal').value;
-            const price = parseFloat(document.getElementById('coinPrice').value);
-            const payment = document.getElementById('coinPayment').value;
-
-            if (!title || !price) return alert('يرجى إدخال البيانات!');
-
-            coins.push({ id: Date.now(), title, country, metal, price, seller: currentUser.name, payment });
-            closeModal('sellModal');
-            renderCoins();
-            alert('تم عرض العملة في السوق بنجاح!');
-        }
-
-        function addToCart(id) {
-            const coin = coins.find(c => c.id === id);
-            cart.push(coin);
-            document.getElementById('cartCount').innerText = cart.length;
-            renderCart();
-            openModal('cartModal');
-        }
-
-        function renderCart() {
-            const container = document.getElementById('cartItems');
-            if (cart.length === 0) return container.innerHTML = 'السلة فارغة';
-            container.innerHTML = '<ul>' + cart.map(item => `<li>${item.title} - $${item.price}</li>`).join('') + '</ul>';
-        }
-
-        function checkout() {
-            if (cart.length === 0) return alert('السلة فارغة!');
-            let orderTotal = 0;
-            cart.forEach(item => {
-                orderTotal += item.price;
-                totalCommission += item.price * 0.05;
-            });
-            totalGMV += orderTotal;
-            localStorage.setItem('mill_gmv', totalGMV);
-            localStorage.setItem('mill_commission', totalCommission);
-            updateAdmin();
-            alert('تم إتمام الطلب بنجاح. تواصل مع البائع لتحصيل الدفع.');
-            cart = [];
-            document.getElementById('cartCount').innerText = 0;
-            closeModal('cartModal');
-            renderCart();
-        }
-
-        function updateAdmin() {
-            document.getElementById('totalGMV').innerText = '$' + totalGMV.toFixed(2);
-            document.getElementById('totalCommission').innerText = '$' + totalCommission.toFixed(2);
-            
-            const sellerListDiv = document.getElementById('sellerList');
-            if(registeredSellers.length > 0) {
-                sellerListDiv.innerHTML = registeredSellers.map(s => `<div>• ${s.name} (${s.email})</div>`).join('');
-            }
-        }
-
-        function clearData() {
-            localStorage.clear();
-            totalGMV = 0;
-            totalCommission = 0;
-            currentUser = null;
-            document.getElementById('userBadge').innerText = '';
-            document.getElementById('regBtn').innerText = 'تسجيل بائع';
-            updateAdmin();
-            alert('تم التصفير بنجاح.');
-        }
-
-        document.getElementById('totalGMV').innerText = '$' + totalGMV.toFixed(2);
-        document.getElementById('totalCommission').innerText = '$' + totalCommission.toFixed(2);
-        updateUserBadge();
-        updateAdmin();
-        renderCoins();
-    </script>
-</body>
-</html>
+</body></html>
